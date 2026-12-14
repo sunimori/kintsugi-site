@@ -97,6 +97,7 @@
 
   // Mobile navigation.
   const nav = document.querySelector('.menu');
+  if (!nav) return; // Document pages have a compact, always-visible navigation.
   const closeNav = () => { nav.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open'); };
   nav.addEventListener('click', () => { const open = nav.getAttribute('aria-expanded') !== 'true'; nav.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); });
   trigger.addEventListener('click', closeNav);
