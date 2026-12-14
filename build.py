@@ -74,3 +74,12 @@ page('/404.html', f'<section class="legal wrap"><p class="eyebrow">404</p>{t("no
 (DIST/'app-ads.txt').write_text(APP_ADS)
 (DIST/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://playkintsugi.com{p}</loc></url>' for p in ['/','/support/','/privacy/'])+'</urlset>\n')
 print(f'Built 4 pages and {len(LANGUAGES)} languages.')
+
+# Keep the static product document as a fallback. The localized, interactive
+# homepage ships with its own runtime. Other routes retain the site scripts.
+landing = DIST / 'index.html'
+markup = landing.read_text(encoding='utf-8')
+import re
+markup, count = re.subn(r'<script [^>]*src="/(?:locales|app)\.js[^"]*"[^>]*></script>', '', markup)
+assert count == 2, 'Review homepage script tags before replacing them'
+landing.write_text(markup.replace('</head>', '<link rel="preload" as="image" href="/showcase/cover.webp"><link rel="stylesheet" data-showcase media="not all" href="/showcase/home.css"><script src="/showcase/home.js" defer></script></head>'), encoding='utf-8')

@@ -7,7 +7,7 @@ from content import COPY, LANGUAGES, RTL_LANGUAGES, APP_ADS, STORE_URL
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT/'dist'
-ALLOWED = {'.html','.css','.js','.svg','.webp','.png','.ttf','.txt','.xml'}
+ALLOWED = {'.html','.css','.js','.svg','.webp','.png','.ttf','.woff2','.txt','.xml'}
 issues = []
 patterns = [r'-----BEGIN [A-Z ]*PRIVATE KEY-----', r'gh[pousr]_[A-Za-z0-9]{30,}', r'github_pat_[A-Za-z0-9_]{40,}', r'sk-[A-Za-z0-9_-]{30,}', r'AKIA[A-Z0-9]{16}', r'AIza[A-Za-z0-9_-]{30,}']
 # The language menu shared by every Sunimori site: order, native names, short codes; English first and default.
