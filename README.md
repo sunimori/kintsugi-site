@@ -4,7 +4,9 @@ The independent, public marketing website for Sunimori's Kintsugi game. Producti
 
 ## Website languages
 
-Japanese, English, Korean, Simplified Chinese, Traditional Chinese, Spanish, French, German, Italian, Brazilian Portuguese and Russian — the same 11-language set as Countdrop's app resources. The game ships in the same 11 languages, and the support page lists them.
+English (default), Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Brazilian Portuguese, Italian, Russian and Arabic: the 12-language menu shared by every Sunimori site (order, native names and short codes in `LANGUAGES` in `content.py`; `check.py` enforces it). Arabic is right to left: the page gets `dir="rtl"` and a mirrored layout, while the language panel itself stays left to right. The game ships in 11 languages (no Arabic), and the support page lists them.
+
+Pages are rendered in English; `dist/app.js` swaps the text from the generated `dist/locales.js`. The language is chosen in this order: `?lang=` in the URL, the visitor's own earlier choice in the menu (browser local storage, key `kintsugi.language`), English. The browser's language is never used. Picking a language updates `?lang=` in the address bar, and links to the site's other pages carry it.
 
 ## Edit and preview
 
@@ -36,7 +38,7 @@ GitHub Pages custom domain: `playkintsugi.com`. DNS stays at Squarespace: apex A
 
 Done when the app went live: release wording in all 11 languages (description, navigation, hero note, release section, screenshot note, support FAQ); App Store links in the hero note, the release button and the download FAQ, all to `STORE_URL`, which opens each visitor's own storefront; the devices FAQ says iPhone with iOS 17 or later. `check.py` requires those three links and refuses any other App Store URL. The Kintsugi card in `sunimori/sunimori-site` switched to available now the same day.
 
-The privacy policy describes the released game (updated 2026-09-26): local-only game data, with no play logs or diagnostics in release builds; Game Center scores and rank achievements (on by default, can be turned off in Settings); and player-initiated rewarded ads from Google AdMob with Google's consent message where required, the US-states opt-out in the same Settings entry, all-ages ad content and in-app ad reporting. Revise it in all 11 languages whenever the app's data practices change.
+The privacy policy describes the released game (updated 2026-09-26): local-only game data, with no play logs or diagnostics in release builds; Game Center scores and rank achievements (on by default, can be turned off in Settings); and player-initiated rewarded ads from Google AdMob with Google's consent message where required, the US-states opt-out in the same Settings entry, all-ages ad content and in-app ad reporting. Revise it in all 12 website languages whenever the app's data practices change.
 
 `dist/app-ads.txt` authorises Google AdMob to sell the app's ad space. AdMob reads it from the domain in the App Store Marketing URL, so that URL must stay `https://playkintsugi.com/`. The publisher line lives in `content.py` (`APP_ADS`) and `check.py` verifies the built file.
 

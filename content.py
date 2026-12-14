@@ -1,5 +1,13 @@
-"""Public website copy. Order: Japanese, English, Korean, Simplified, Traditional."""
-LANGUAGES = [('ja','日本語'),('en','English'),('ko','한국어'),('zh-Hans','简体中文'),('zh-Hant','繁體中文')]
+"""Public website copy. Each COPY list below is written in the order of COLUMNS
+(Japanese, English, Korean, Simplified, Traditional); extra_locales.py adds the rest.
+At the end, every list is reordered to LANGUAGES, so COPY[key][0] is English."""
+# The language menu, shared by every Sunimori site: code, native name, short code, in menu order.
+# English is the default. Arabic is written right to left.
+LANGUAGES = [('en','English','EN'),('zh-Hans','简体中文','简中'),('zh-Hant','繁體中文','繁中'),('ja','日本語','JA'),
+             ('ko','한국어','KO'),('es','Español','ES'),('fr','Français','FR'),('de','Deutsch','DE'),
+             ('pt-BR','Português (Brasil)','PT'),('it','Italiano','IT'),('ru','Русский','RU'),('ar','العربية','AR')]
+RTL_LANGUAGES = {'ar'}
+COLUMNS = ['ja','en','ko','zh-Hans','zh-Hant']
 # app-ads.txt: the publisher line exactly as the AdMob console gives it.
 APP_ADS = 'google.com, pub-4828780417963807, DIRECT, f08c47fec0942fa0\n'
 # The App Store page, without a storefront, so each visitor lands in their own (live 2026-09-26).
@@ -82,9 +90,11 @@ COPY = {
  'not_found':['このページは見つかりませんでした。','This page could not be found.','페이지를 찾을 수 없습니다.','没有找到此页面。','沒有找到此頁面。']
 }
 
-from extra_locales import EXTRA_LANGUAGES, EXTRA
-for code, name in EXTRA_LANGUAGES:
+from extra_locales import EXTRA
+for code in EXTRA:
     assert EXTRA[code].keys() == COPY.keys(), (code, COPY.keys() - EXTRA[code].keys(), EXTRA[code].keys() - COPY.keys())
     for key in COPY:
         COPY[key].append(EXTRA[code][key])
-    LANGUAGES.append((code, name))
+    COLUMNS.append(code)
+assert sorted(COLUMNS) == sorted(c for c, _, _ in LANGUAGES), COLUMNS
+COPY = {key: [values[COLUMNS.index(c)] for c, _, _ in LANGUAGES] for key, values in COPY.items()}
